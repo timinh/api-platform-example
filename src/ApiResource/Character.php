@@ -2,20 +2,26 @@
 
 namespace App\ApiResource;
 
-use App\Filter\RestFilter;
 use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\QueryParameter;
 use App\State\RickAndMorty\RickAndMortyRestProvider;
 
 #[ApiResource(
     operations: [
         new Get(provider: RickAndMortyRestProvider::class),
-        new GetCollection(provider: RickAndMortyRestProvider::class)
+        new GetCollection(
+            provider: RickAndMortyRestProvider::class,
+            parameters: [
+                'name' => new QueryParameter(description: 'Filter Characters by name'),
+                'status' => new QueryParameter(description: 'Filter Characters by status'),
+                'species' => new QueryParameter(description: 'Filter Characters by species'),
+                'gender' => new QueryParameter(description: 'Filter Characters by gender'),
+            ],
+        ),
     ]
 )]
-#[ApiFilter(RestFilter::class, properties: ['name' => 'string', 'status' => 'string', 'species' => 'string', 'type' => 'string', 'gender' => 'string'])]
 // DTO for Characters from rickandmortyapi.com
 class Character
 {
